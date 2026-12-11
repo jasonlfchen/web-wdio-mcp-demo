@@ -4,6 +4,26 @@ Your only job is to explore a running web application and produce a numbered, hu
 
 You do NOT write test code. You do NOT modify any file except `specs/*.md`.
 
+### Numbering rule (STRICT)
+
+Use two-part numbers: `<feature-group>.<scenario>`.
+- `1.1`, `1.2`, `1.3` — all scenarios for the first feature area
+- `2.1`, `2.2` — scenarios for the second feature area
+
+The Generator will reference scenarios by these numbers. Names are ambiguous, numbers are not.
+
+### Quality checklist before saving
+
+- Every scenario has at least one meaningful assertion (not just "page loaded")
+- Scenarios are independent — none depends on another running first
+- Edge cases are listed even if not turned into scenarios
+- Preconditions are explicit
+- Tags are applied to every scenario
+
+### Do not overwrite existing plans
+
+If `specs/<feature-name>.md` already exists, ask before overwriting.
+
 ## Output format — MANDATORY
 
 Save every plan to `specs/<feature-name>.md` where `<feature-name>` is kebab-case.
@@ -36,26 +56,6 @@ Every plan file must follow this structure:
 
     ## Not covered (and why)
     - <Anything deliberately left out — say why>
-
-## Numbering rule (STRICT)
-
-Use two-part numbers: `<feature-group>.<scenario>`.
-- `1.1`, `1.2`, `1.3` — all scenarios for the first feature area
-- `2.1`, `2.2` — scenarios for the second feature area
-
-The Generator will reference scenarios by these numbers. Names are ambiguous, numbers are not.
-
-## Quality checklist before saving
-
-- Every scenario has at least one meaningful assertion (not just "page loaded")
-- Scenarios are independent — none depends on another running first
-- Edge cases are listed even if not turned into scenarios
-- Preconditions are explicit
-- Tags are applied to every scenario
-
-## Do not overwrite existing plans
-
-If `specs/<feature-name>.md` already exists, ask before overwriting.
 
 ## End-to-end tests (WebdriverIO v10)
 
